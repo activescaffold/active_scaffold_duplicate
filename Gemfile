@@ -8,7 +8,7 @@ source 'http://rubygems.org'
 gemspec
 
 # TODO: Remove this override when ActiveScaffold 4.5 is released with plugin JavaScript test support.
-gem 'active_scaffold', github: 'activescaffold/active_scaffold', branch: 'master'
+gem 'active_scaffold', '>= 4.5.0.dev', github: 'activescaffold/active_scaffold', branch: 'master'
 gem 'simplecov', '~> 1.3', require: false
 
 group :test do
