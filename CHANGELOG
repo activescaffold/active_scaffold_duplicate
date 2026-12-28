@@ -1,4 +1,5 @@
 = Unreleased
+- Use ActiveScaffold's javascript_literal helper when rendering duplicate responses
 - Use ActiveScaffold's attributes_from_scope helper when duplicating subform rows
 - Require ActiveScaffold >= 4.5.0
 

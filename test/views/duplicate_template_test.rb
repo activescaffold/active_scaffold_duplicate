@@ -24,6 +24,8 @@ class DuplicateTemplateTest < Minitest::Test
   end
 
   class View < ActionView::Base.with_empty_template_cache
+    include ActiveScaffold::Helpers::JavascriptHelpers
+
     attr_reader :active_scaffold_config, :controller, :render_calls
 
     def initialize(successful:, refresh_list: false, action_after_clone: nil)
