@@ -4,7 +4,7 @@ module ActiveScaffoldDuplicate
   module Version
     MAJOR = 2
     MINOR = 1
-    PATCH = 2
+    PATCH = 3
 
     STRING = [MAJOR, MINOR, PATCH].compact.join('.')
   end

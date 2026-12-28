@@ -60,17 +60,13 @@ class DuplicateTemplateTest < Minitest::Test
       "escaped-#{value}"
     end
 
-    def javascript_literal(value)
-      value.inspect
-    end
-
     def action_link_id(action, id)
       "#{action}-#{id}"
     end
 
-    def evaluate
+    def evaluate(insert_at: :top)
       @render_root = true
-      render template: 'active_scaffold_overrides/duplicate'
+      render template: 'active_scaffold_overrides/duplicate', locals: {insert_at: insert_at}
     ensure
       @render_root = false
     end
@@ -96,12 +92,22 @@ class DuplicateTemplateTest < Minitest::Test
     assert_equal %w[update_messages refresh_list], view.render_calls.map(&:first)
   end
 
+  def test_insert_options_escape_html_in_json
+    view = View.new(successful: true)
+
+    output = view.evaluate(insert_at: '</script>&')
+
+    assert_includes output, '{"insert_at":"\\u003c/script\\u003e\\u0026"}'
+    refute_includes output, '</script>'
+  end
+
   def test_successful_duplicate_inserts_row_and_opens_follow_up_action
     view = View.new(successful: true, action_after_clone: :edit)
 
     output = view.evaluate
 
     assert_includes output, "ActiveScaffold.create_record_row('records','escaped-rendered-list_record'"
+    assert_includes output, '{"insert_at":"top"}'
     assert_includes output, 'rendered-update_calculations'
     assert_includes output, "ActiveScaffold.find_action_link('edit-37')"
     assert_equal %w[update_messages list_record update_calculations], view.render_calls.map(&:first)
